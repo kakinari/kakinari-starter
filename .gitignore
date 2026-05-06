@@ -1,0 +1,34 @@
+# Root .gitignore (workspace level)
+# Maven build output (common)
+**/target/
+
+# Compiled classes
+*.class
+
+# Packaging
+*.jar
+*.war
+*.ear
+
+# IDEs
+/.idea/
+*.iml
+/.settings/
+/.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and tmp
+*.log
+tmp/
+
+# Secrets
+.env
+secrets.properties
+
+# Keep Maven wrapper and pom.xml committed
+!mvnw
+!mvnw.cmd
+!.mvn/wrapper/maven-wrapper.jar
