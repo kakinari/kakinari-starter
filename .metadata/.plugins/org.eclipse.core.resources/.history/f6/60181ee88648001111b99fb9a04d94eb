@@ -1,0 +1,27 @@
+/**
+ * 
+ */
+package tech.kakinari.app.controller;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import ch.qos.logback.core.model.Model;
+
+/**
+ * 
+ */
+@Controller
+public class Applicationcontroller {
+
+	@GetMapping("/")
+	public String index(Authentication authentication,
+						Model model) {
+		if(authentication != null && authentication.isAuthenticated()) {
+            String token = jwtService.generateToken(authentication); // JWT生成
+            model.addAttribute("jwtToken", token);
+        }
+		return "index";
+	}
+}

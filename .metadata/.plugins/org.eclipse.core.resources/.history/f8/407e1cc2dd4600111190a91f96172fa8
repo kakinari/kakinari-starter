@@ -1,0 +1,115 @@
+/**
+ * 
+ */
+package tech.kakinari.sample.security.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
+import tech.kakinari.sample.security.dto.AccountsDTO;
+import tech.kakinari.sample.security.entity.Accounts;
+import tech.kakinari.sample.security.repository.AccountsRepository;
+
+/**
+ * 
+ */
+@Service
+@RequiredArgsConstructor
+public class AccountsServiceImpl implements AccountsService {
+	private final AccountsRepository accountsRepository;
+	private final PasswordEncoder passwordEncoder;
+	
+	@Override
+	@Transactional(readOnly = true)
+	public Optional<AccountsDTO> findUser(String username) {
+		return accountsRepository.findByUsername(username).map(AccountsDTO::new);
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public AccountsDTO findValidUser(String username) {
+		Accounts account = accountsRepository
+					.findByUsernameAndEnabledTrue(username);
+		return (account == null) ? null : new AccountsDTO(account);
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public boolean existsUser(String username) {
+		return accountsRepository
+					.findByUsername(username)
+					.isPresent();
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public Optional<AccountsDTO> findValid(Long id) {
+		return accountsRepository
+					.findByIdAndEnabledTrue(id)
+					.map(AccountsDTO::new);
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public Optional<AccountsDTO> getValidUser(String username, String password) {
+		return accountsRepository
+					.findByUsername(username)
+					.filter(account -> passwordEncoder.matches(password, account.getPassword()))
+					.map(AccountsDTO::new);
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<AccountsDTO> findAllEnable() {
+		return accountsRepository
+					.findAllByEnabledTrue()
+					.stream()
+					.map(AccountsDTO::new)
+					.toList();
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<AccountsDTO> findAll() {
+		return accountsRepository
+					.findAll()
+					.stream()
+					.map(AccountsDTO::new)
+					.toList();
+	}
+
+	@Override
+	@Transactional
+	public Long save(AccountsDTO accounts) {
+		return accountsRepository
+					.save(accounts.toEntity())
+					.getId();
+	}
+
+	@Override
+	@Transactional
+	public int update(AccountsDTO accounts) {
+		return accountsRepository
+					.findById(accounts.getId())
+					.map(entity -> {
+						entity.setUsername(accounts.getUsername());
+						entity.setPassword(accounts.getPassword());
+						entity.setRole(accounts.getRole());
+						entity.setEnabled(accounts.isEnabled());
+						accountsRepository.save(entity);
+						return 1;
+					})
+					.orElse(0);
+	}
+
+	@Override
+	@Transactional
+	public void delete(Long id) {
+		accountsRepository.deleteById(id);
+	}
+}

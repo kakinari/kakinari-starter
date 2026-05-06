@@ -1,0 +1,23 @@
+package tech.kakinari.startup.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import tech.kakinari.startup.dto.AccountsRecord;
+import tech.kakinari.startup.entity.Accounts;
+import tech.kakinari.startup.entity.AccountsEntity;
+
+@Repository
+public interface AccountsRepository extends JpaRepository<Accounts, Long> {
+	Optional<AccountsRecord> findByUsername(String username);
+	AccountsRecord findByUsernameAndEnabledTrue(String username);
+	Optional<AccountsRecord> findByIdAndEnabledTrue(Long id);
+	boolean existsByUsernameAndPassword(String username, String password);
+	List<AccountsRecord> findAllByEnabledTrue();
+	List<Accounts> findAll();
+	AccountsRecord saveAndFlush(AccountsEntity accounts);
+	AccountsRecord save(AccountsEntity accounts);
+}

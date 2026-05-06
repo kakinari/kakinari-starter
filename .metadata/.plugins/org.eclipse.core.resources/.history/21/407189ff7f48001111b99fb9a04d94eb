@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>ReactHonePage</title>
+</head>
+<body>
+<div id="root"></div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

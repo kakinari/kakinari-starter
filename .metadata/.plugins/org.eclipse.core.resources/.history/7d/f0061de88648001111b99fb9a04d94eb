@@ -1,0 +1,5 @@
+package tech.kakinari.app.controller;
+
+public class JwtService {
+
+}

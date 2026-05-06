@@ -1,0 +1,25 @@
+/**
+ * 
+ */
+package tech.kakinari.sample.security.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import tech.kakinari.sample.security.dto.AccountsDTO;
+
+/**
+ * 
+ */
+public interface AccountsService {
+	Optional<AccountsDTO> findUser(String username);
+	AccountsDTO findValidUser(String username);
+	Optional<AccountsDTO> findValid(Long id);
+	Optional<AccountsDTO> getValidUser(String userName, String password);
+	List<AccountsDTO> findAllEnable();
+	List<AccountsDTO> findAll();
+	Long save(AccountsDTO accounts);
+	int update(AccountsDTO accounts);
+	void delete(Long id);
+	boolean existsUser(String username);
+}

@@ -1,0 +1,35 @@
+/**
+ * 
+ */
+package tech.kakinari.app.form;
+
+import java.util.Objects;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.AssertTrue;
+import lombok.Data;
+
+/**
+ * 
+ */
+@Data
+public class PasswordForm {
+	@NotNull
+	@Size(min = 1, max = 50)
+	String username;
+	@NotNull
+	@Size(min = 8, max = 255)
+	String currentPassword;
+	@NotNull
+	@Size(min = 8, max = 255)
+	String newPassword;
+	@NotNull
+	@Size(min = 8, max = 255)
+	String confirmPassword;
+	
+	@AssertTrue(message ="新しいパスワードが一致しません")
+	public boolean isSamePassword() { 
+		return Objects.equals(newPassword, confirmPassword); 
+	}
+}
